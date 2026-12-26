@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Hongos Tronco Noble — Sistema Visual & Estilos Editorial
+   Valle de Colchagua, Región de O'Higgins, Chile
+   ========================================================================== */
+
+:root {
+  /* Paleta de marca */
+  --color-forest: #2D4A36;
+  --color-forest-dark: #213728;
+  --color-forest-soft: #3B5F47;
+  --color-ochre: #C88A36;
+  --color-ochre-dark: #8A5B1A;   /* AA >= 5.5:1 sobre #F7F5F0 y >= 4.8:1 sobre #ECE7DD */
+  --color-ochre-light: #E5B468;  /* AA >= 4.9:1 sobre #2D4A36 y #1E2420 */
+  --color-cream: #F7F5F0;
+  --color-sand: #ECE7DD;
+  --color-sand-dark: #DED7C8;
+  --color-ink: #1E2420;
+  --color-ink-muted: #4A554E;    /* AA >= 7.1:1 sobre #F7F5F0 */
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Elevación sutil y cálida */
+  --shadow-editorial: 0 20px 50px -24px rgba(30, 36, 32, 0.18);
+  --shadow-card: 0 12px 32px -18px rgba(30, 36, 32, 0.16);
+  --shadow-soft: 0 4px 16px -8px rgba(30, 36, 32, 0.12);
+
+  /* Curvas de movimiento */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Tipografía editorial */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-organic);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 3px;
+}
+
+/* Focus visible accesible */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ochre-dark);
+  outline-offset: 3px;
+}
+
+.on-dark :where(a, button, input, select, textarea):focus-visible,
+footer :where(a, button):focus-visible,
+#lightbox :where(a, button):focus-visible {
+  outline-color: var(--color-ochre-light);
+}
+
+/* Barra sutil de progreso de lectura */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-forest), var(--color-ochre));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Textura sutil de grano orgánico en superficies clave */
+.surface-grain {
+  position: relative;
+}
+
+.surface-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(var(--color-ink) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
+
+.on-dark.surface-grain::before {
+  opacity: 0.055;
+  background-image: radial-gradient(var(--color-cream) 0.75px, transparent 0.75px);
+}
+
+/* Animación de entrada al hacer scroll (Progressive enhancement con .js) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-organic), transform 0.7s var(--ease-organic);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js .reveal-delay-1 { transition-delay: 80ms; }
+.js .reveal-delay-2 { transition-delay: 160ms; }
+.js .reveal-delay-3 { transition-delay: 240ms; }
+.js .reveal-delay-4 { transition-delay: 320ms; }
+
+/* Sombra editorial y micro-interacciones de imagen */
+.shadow-editorial {
+  box-shadow: var(--shadow-editorial);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.img-frame img {
+  transition: transform 0.7s var(--ease-organic);
+}
+
+.img-frame:hover img,
+.img-frame:focus-within img {
+  transform: scale(1.035);
+}
+
+/* Estado activo de navegación */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--color-ochre-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease-organic);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.nav-link[aria-current="location"] {
+  color: var(--color-forest);
+}
+
+/* Botones de selección (chips) del formulario */
+.chip-option {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s var(--ease-organic),
+              border-color 0.2s var(--ease-organic),
+              color 0.2s var(--ease-organic),
+              transform 0.15s var(--ease-organic);
+}
+
+.chip-option:active {
+  transform: scale(0.98);
+}
+
+.chip-option[aria-pressed="true"] {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-cream);
+}
+
+/* Modal Lightbox */
+#lightbox {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease-organic), visibility 0.25s var(--ease-organic);
+}
+
+#lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#lightbox .lightbox-stage {
+  transform: scale(0.97) translateY(8px);
+  transition: transform 0.3s var(--ease-organic);
+}
+
+#lightbox.is-open .lightbox-stage {
+  transform: scale(1) translateY(0);
+}
+
+/* Menú móvil */
+#mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s var(--ease-organic), opacity 0.25s var(--ease-organic);
+}
+
+#mobile-menu.is-open {
+  max-height: 520px;
+  opacity: 1;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .img-frame img,
+  .nav-link::after,
+  .chip-option,
+  .scroll-progress,
+  #lightbox,
+  #lightbox .lightbox-stage,
+  #mobile-menu,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

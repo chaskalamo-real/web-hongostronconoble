@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editores / archivos temporales no publicables
+index.rtfd/
+*.zip
+*.swp
+*.swo
+*~
+
+# Entornos y logs
+.env
+*.log
+node_modules/
