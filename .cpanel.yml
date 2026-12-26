@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    # Reemplaza TU_USUARIO_CPANEL por tu usuario real de cPanel (míralo en "Directorio principal" en la barra derecha de cPanel)
+    - export DEPLOYPATH=/home/hongostr/public_html/
+    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -Rf assets $DEPLOYPATH
