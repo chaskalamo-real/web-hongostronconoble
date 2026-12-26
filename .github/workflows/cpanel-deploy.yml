@@ -1,0 +1,47 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Actualizar repositorio en cPanel (git pull)
+        run: |
+          HOST="${{ secrets.CPANEL_HOST }}"
+          HOST="${HOST%/}"
+          RESPONSE=$(curl -sS -G \
+            --url "${HOST}/execute/VersionControl/update" \
+            --header "Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_TOKEN }}" \
+            --data-urlencode "repository_root=${{ secrets.CPANEL_REPO_ROOT }}" \
+            --data-urlencode "branch=${{ github.ref_name }}")
+
+          echo "Respuesta update: $RESPONSE"
+          STATUS=$(echo "$RESPONSE" | jq -r '.status // 0')
+          if [ "$STATUS" != "1" ]; then
+            echo "Error al actualizar el repositorio en cPanel."
+            exit 1
+          fi
+
+      - name: Ejecutar despliegue (.cpanel.yml)
+        run: |
+          HOST="${{ secrets.CPANEL_HOST }}"
+          HOST="${HOST%/}"
+          RESPONSE=$(curl -sS -G \
+            --url "${HOST}/execute/VersionControlDeployment/create" \
+            --header "Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_TOKEN }}" \
+            --data-urlencode "repository_root=${{ secrets.CPANEL_REPO_ROOT }}")
+
+          echo "Respuesta deploy: $RESPONSE"
+          STATUS=$(echo "$RESPONSE" | jq -r '.status // 0')
+          if [ "$STATUS" != "1" ]; then
+            echo "Error al ejecutar el despliegue en cPanel."
+            exit 1
+          fi
+
+          echo "Despliegue completado correctamente."
